@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Phone UI Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone" id="app" aria-label="Phone-only app">
+      <!-- SPLASH (Image 1) -->
+      <section class="screen screen--active" data-screen="splash" aria-label="Splash">
+        <div class="safe">
+          <div class="splashCenter">
+            <div class="brandMark" aria-hidden="true">
+              <div class="bag">
+                <div class="bagHandle"></div>
+                <div class="bagM"></div>
+              </div>
+            </div>
+            <div class="brandText">
+              <div class="brandName">MEESHO</div>
+              <div class="brandTag">YOUR ONLINE DUKAN</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUTH STACK (Image 2) -->
+      <section class="screen" data-screen="welcome" aria-label="Welcome">
+        <div class="heroArt" aria-hidden="true">
+          <div class="fireworks"></div>
+          <div class="peopleSilhouette"></div>
+        </div>
+        <div class="sheet">
+          <div class="sheetGrip" aria-hidden="true"></div>
+          <div class="sheetBody">
+            <h1 class="h1">Welcome To Messho</h1>
+            <p class="sub">Sign up to start shopping now</p>
+
+            <div class="pagerDots" aria-hidden="true">
+              <span class="dot dot--active"></span>
+            </div>
+
+            <button class="btn btn--primary" data-action="toLogin">Get started</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="login" aria-label="Login or sign up">
+        <div class="heroArt" aria-hidden="true">
+          <div class="fireworks"></div>
+          <div class="peopleSilhouette"></div>
+        </div>
+        <div class="sheet">
+          <div class="sheetGrip" aria-hidden="true"></div>
+          <div class="sheetBody">
+            <h1 class="h1">Login or sign up</h1>
+            <p class="sub">Please select your preferred method<br />to continue setting up your account</p>
+
+            <button class="btn btn--ghost" data-action="email">Continue with Email</button>
+            <button class="btn btn--primary" data-action="toPhone">Continue with Phone</button>
+
+            <div class="socialRow" aria-hidden="true">
+              <div class="socialBtn">G</div>
+              <div class="socialBtn">f</div>
+            </div>
+
+            <p class="fine">If you are creating a new account,<br /><span class="linkish">Terms &amp; Conditions</span> and <span class="linkish">Privacy Policy</span> will apply.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="phone" aria-label="Your phone number">
+        <header class="topbar">
+          <button class="back" data-action="back" aria-label="Back">‹ Back</button>
+        </header>
+        <div class="safe">
+          <div class="contentPad">
+            <h1 class="h1">Your phone number</h1>
+            <p class="sub">It’s helpful to provide a good reason for why the phone number is required.</p>
+
+            <div class="inputRow">
+              <div class="iconPhone" aria-hidden="true"></div>
+              <input
+                class="input"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="+91-"
+                maxlength="14"
+                id="phoneInput"
+              />
+            </div>
+
+            <button class="btn btn--primary btn--wide" data-action="toOtp">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="otp" aria-label="Enter OTP">
+        <header class="topbar">
+          <button class="back" data-action="back" aria-label="Back">‹ Back</button>
+        </header>
+        <div class="safe">
+          <div class="contentPad centerCol">
+            <div class="shield" aria-hidden="true"></div>
+            <h1 class="h1">Enter OTP</h1>
+            <p class="sub">Your Temporary Code is send to phone no.<br /><span class="muted" id="maskedNumber">+91-**********98</span></p>
+
+            <div class="otpRow" role="group" aria-label="OTP digits">
+              <input class="otp" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+              <input class="otp" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input class="otp" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input class="otp" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input class="otp" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+            </div>
+
+            <p class="fine">Didn’t receive a code? <span class="linkish" data-action="resend">Send again</span></p>
+
+            <div class="spacer"></div>
+            <button class="btn btn--primary btn--wide" data-action="toDone">Verify</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="done" aria-label="Done">
+        <div class="safe">
+          <div class="doneCenter">
+            <div class="checkCircle" aria-hidden="true">
+              <div class="check">✓</div>
+            </div>
+            <div class="doneLabel">Done</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOME (Image 3) -->
+      <section class="screen" data-screen="home" aria-label="Home">
+        <div class="safe homeSafe">
+          <header class="homeHeader">
+            <div class="searchBar">
+              <span class="searchIcon" aria-hidden="true"></span>
+              <input class="searchInput" placeholder="Search" aria-label="Search" />
+              <span class="micIcon" aria-hidden="true"></span>
+            </div>
+
+            <div class="categoryRow" aria-label="Categories">
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">women</div>
+              </div>
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">men</div>
+              </div>
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">kids</div>
+              </div>
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">home</div>
+              </div>
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">jewllary</div>
+              </div>
+              <div class="cat">
+                <div class="catImg"></div>
+                <div class="catLbl">stationary</div>
+              </div>
+            </div>
+
+            <div class="tileGrid" aria-label="Deals">
+              <div class="tile tile--img">
+                <div class="tileTag">Get upto 50% off on<br />traditional</div>
+              </div>
+              <div class="tile tile--img">
+                <div class="tileTag">Get upto 40% off on<br />footwear</div>
+              </div>
+              <div class="tile tile--img">
+                <div class="tileTag">Get upto 60% off on<br />footwear</div>
+              </div>
+              <div class="tile tile--img">
+                <div class="tileTag">Get upto 50% off on<br />menswear</div>
+              </div>
+            </div>
+
+            <div class="banner" aria-label="Sale banner">
+              <div class="bannerLeft">
+                <div class="meeshoBadge">Meesho<br /><span class="super">SUPER</span> <span class="deals">DEALS</span></div>
+              </div>
+              <div class="bannerRight">
+                <div class="bannerTitle">Sale Starts<br />Everyday at<br />8pm !!</div>
+                <div class="bannerSub">Get upto 60% off on each order</div>
+                <div class="bannerLink">Know more ..</div>
+              </div>
+            </div>
+
+            <div class="homeSection">
+              <div class="homeTitle">Products For You</div>
+              <button class="filterBtn" type="button">
+                <span class="sliders" aria-hidden="true"></span>
+                Filters
+              </button>
+            </div>
+
+            <div class="productGrid" id="homeProducts" aria-label="Products For You"></div>
+          </header>
+
+          <footer class="tabbar" aria-label="Bottom navigation">
+            <button class="tab tab--active" aria-label="Home" data-action="nav:home">
+              <span class="tabIcon tabIcon--home" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Categories" data-action="nav:categories">
+              <span class="tabIcon tabIcon--grid" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Profile" data-action="nav:profile">
+              <span class="tabIcon tabIcon--user" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Cart" data-action="nav:cart">
+              <span class="tabIcon tabIcon--bag" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Store" data-action="nav:supplier">
+              <span class="tabIcon tabIcon--store" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- CATEGORIES GRID (new image) -->
+      <section class="screen" data-screen="categories" aria-label="Categories">
+        <div class="safe homeSafe">
+          <header class="homeHeader">
+            <div class="searchBar">
+              <span class="searchIcon" aria-hidden="true"></span>
+              <input class="searchInput" placeholder="Search" aria-label="Search" />
+              <span class="micIcon" aria-hidden="true"></span>
+            </div>
+
+            <div class="catGrid" aria-label="Category tiles">
+              <div class="catTile">
+                <div class="catTileArt catArt--1" aria-hidden="true"></div>
+                <div class="catTileLbl">Special deals</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--2" aria-hidden="true"></div>
+                <div class="catTileLbl">Home Décor</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--3" aria-hidden="true"></div>
+                <div class="catTileLbl">Makeup</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--4" aria-hidden="true"></div>
+                <div class="catTileLbl">Art</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--5" aria-hidden="true"></div>
+                <div class="catTileLbl">Pet food</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--6" aria-hidden="true"></div>
+                <div class="catTileLbl">Groceries &amp; snacks</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--7" aria-hidden="true"></div>
+                <div class="catTileLbl">Books</div>
+              </div>
+              <div class="catTile">
+                <div class="catTileArt catArt--8" aria-hidden="true"></div>
+                <div class="catTileLbl">Electronics</div>
+              </div>
+            </div>
+          </header>
+
+          <footer class="tabbar" aria-label="Bottom navigation">
+            <button class="tab" aria-label="Home" data-action="nav:home">
+              <span class="tabIcon tabIcon--home" aria-hidden="true"></span>
+            </button>
+            <button class="tab tab--active" aria-label="Categories" data-action="nav:categories">
+              <span class="tabIcon tabIcon--grid" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Profile" data-action="nav:profile">
+              <span class="tabIcon tabIcon--user" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Cart" data-action="nav:cart">
+              <span class="tabIcon tabIcon--bag" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Store" data-action="nav:supplier">
+              <span class="tabIcon tabIcon--store" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- PROFILE (new image) -->
+      <section class="screen" data-screen="profile" aria-label="Profile">
+        <div class="safe homeSafe">
+          <header class="profileTop">
+            <div class="profileTopRight" aria-label="Actions">
+              <button class="emojiIcon" type="button" aria-label="Wishlist">❤️</button>
+              <button class="emojiIcon" type="button" aria-label="Notifications">🔔</button>
+            </div>
+
+            <div class="profileAvatar" aria-hidden="true"></div>
+            <div class="profileName">Your Name</div>
+            <div class="profileEdit">Edit Name</div>
+
+            <div class="profileBtns">
+              <button class="pillBtn" type="button">☎️&nbsp; Help Centre</button>
+              <button class="pillBtn" type="button">🌐&nbsp; Change Language</button>
+            </div>
+          </header>
+
+          <div class="profileList" aria-label="Profile options">
+            <div class="profileHdr">My Payments</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">🏦</span> Bank and UPI Details</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">💳</span> Payment &amp; Refund</div>
+
+            <div class="profileHdr">Others</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">🪙</span> Spins</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">🎓</span> Entrepreneur Learning Centre</div>
+            <div class="row" data-action="nav:supplier"><span class="rowIcon" aria-hidden="true">🚚</span> Become a Supplier</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">⚙️</span> Settings</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">⭐</span> Rate Meesho</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">📄</span> Legal and Policies</div>
+            <div class="row"><span class="rowIcon" aria-hidden="true">↩️</span> Logout</div>
+          </div>
+
+          <footer class="tabbar" aria-label="Bottom navigation">
+            <button class="tab" aria-label="Home" data-action="nav:home">
+              <span class="tabIcon tabIcon--home" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Categories" data-action="nav:categories">
+              <span class="tabIcon tabIcon--grid" aria-hidden="true"></span>
+            </button>
+            <button class="tab tab--active" aria-label="Profile" data-action="nav:profile">
+              <span class="tabIcon tabIcon--user" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Cart" data-action="nav:cart">
+              <span class="tabIcon tabIcon--bag" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Store" data-action="nav:supplier">
+              <span class="tabIcon tabIcon--store" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- CART (new image) -->
+      <section class="screen" data-screen="cart" aria-label="Cart">
+        <div class="safe homeSafe">
+          <header class="homeHeader">
+            <div class="searchBar">
+              <span class="searchIcon" aria-hidden="true"></span>
+              <input class="searchInput" placeholder="Search" aria-label="Search" />
+              <span class="micIcon" aria-hidden="true"></span>
+            </div>
+
+            <div class="deliverBar">Deliver to <b>Your Name</b> · Nagpur 4400 →</div>
+            <div class="giftBar">
+              <span class="tick" aria-hidden="true"></span>
+              <span>Send As a Gift . Include a message</span>
+            </div>
+
+            <div class="cartList" aria-label="Cart items">
+              <article class="cartItem">
+                <div class="cartThumb" aria-hidden="true"></div>
+                <div class="cartInfo">
+                  <div class="cartTitle">boat Airdopes Atom 81 True Wireless Earbuds with Upto…</div>
+                  <div class="cartPrice">₹ 1,099</div>
+                  <div class="cartShip">Eligible for FREE shipping</div>
+                  <div class="stock">In Stock</div>
+                  <div class="meta">Colour: Aero Blue</div>
+                  <div class="meta">Pattern Name: Earbuds</div>
+                  <div class="meta">7 Days Replacement By Brand</div>
+                  <div class="qtyRow">
+                    <button class="qtyBtn" type="button">−</button>
+                    <div class="qty">1</div>
+                    <button class="qtyBtn" type="button">+</button>
+                  </div>
+                  <div class="miniActions">
+                    <button class="miniBtn" type="button">Delete</button>
+                    <button class="miniBtn" type="button">Save for Later</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cartItem">
+                <div class="cartThumb cartThumb--book" aria-hidden="true"></div>
+                <div class="cartInfo">
+                  <div class="cartTitle">MENORAH- Sketch Book for Artist ,Square , Hardbound…</div>
+                  <div class="cartPrice">₹ 349</div>
+                  <div class="cartShip">Eligible for FREE shipping</div>
+                  <div class="stock">In Stock</div>
+                  <div class="meta">Colour: Lavender</div>
+                  <div class="meta">Pattern Name: Sketchbook</div>
+                  <div class="meta">7 Days Replacement By Brand</div>
+                  <div class="qtyRow">
+                    <button class="qtyBtn" type="button">−</button>
+                    <div class="qty">1</div>
+                    <button class="qtyBtn" type="button">+</button>
+                  </div>
+                  <div class="miniActions">
+                    <button class="miniBtn" type="button">Delete</button>
+                    <button class="miniBtn" type="button">Save for Later</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="subtotal">
+              <div class="subLbl">Subtotal:</div>
+              <div class="subAmt">₹ 1,499</div>
+            </div>
+            <button class="buyBtn" type="button">Proceed To Buy</button>
+          </header>
+
+          <footer class="tabbar" aria-label="Bottom navigation">
+            <button class="tab" aria-label="Home" data-action="nav:home">
+              <span class="tabIcon tabIcon--home" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Categories" data-action="nav:categories">
+              <span class="tabIcon tabIcon--grid" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Profile" data-action="nav:profile">
+              <span class="tabIcon tabIcon--user" aria-hidden="true"></span>
+            </button>
+            <button class="tab tab--active" aria-label="Cart" data-action="nav:cart">
+              <span class="tabIcon tabIcon--bag" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Store" data-action="nav:supplier">
+              <span class="tabIcon tabIcon--store" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- SUPPLIER (new image) -->
+      <section class="screen" data-screen="supplier" aria-label="Become a Supplier">
+        <div class="safe homeSafe">
+          <div class="supplierHero" aria-hidden="true"></div>
+          <div class="supplierText">
+            <div class="supplierTitle">Become A Supplier</div>
+            <div class="supplierLink">Start Now</div>
+          </div>
+          <div class="beeTrail" aria-hidden="true"></div>
+
+          <footer class="tabbar" aria-label="Bottom navigation">
+            <button class="tab" aria-label="Home" data-action="nav:home">
+              <span class="tabIcon tabIcon--home" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Categories" data-action="nav:categories">
+              <span class="tabIcon tabIcon--grid" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Profile" data-action="nav:profile">
+              <span class="tabIcon tabIcon--user" aria-hidden="true"></span>
+            </button>
+            <button class="tab" aria-label="Cart" data-action="nav:cart">
+              <span class="tabIcon tabIcon--bag" aria-hidden="true"></span>
+            </button>
+            <button class="tab tab--active" aria-label="Store" data-action="nav:supplier">
+              <span class="tabIcon tabIcon--store" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
